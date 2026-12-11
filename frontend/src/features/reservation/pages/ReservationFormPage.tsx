@@ -13,7 +13,8 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
+import DateTimeInput from '../../../components/forms/DateTimeInput';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getApiErrorMessage, isApiConflict } from '../../../utils/apiError';
 import { useAuth } from '../../auth/AuthContext';
@@ -169,6 +170,7 @@ export default function ReservationFormPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     watch,
@@ -1059,23 +1061,32 @@ export default function ReservationFormPage() {
               </h2>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-5">
 
               {/* Data inicial */}
 
               <div>
-                <label
-                  htmlFor="startAt"
+                <p
+                  id="startAt-label"
                   className={LABEL_CLASS}
                 >
                   Data e horário inicial *
-                </label>
+                </p>
 
-                <input
-                  id="startAt"
-                  type="datetime-local"
-                  {...register('startAt')}
-                  className={`${FIELD_CLASS} [color-scheme:dark]`}
+                <Controller
+                  name="startAt"
+                  control={control}
+                  render={({ field }) => (
+                    <DateTimeInput
+                      key={id || `new:${calendarParams}`}
+                      id="startAt"
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      disabled={saveMutation.isPending}
+                      required
+                    />
+                  )}
                 />
 
                 <FieldError
@@ -1086,19 +1097,28 @@ export default function ReservationFormPage() {
               {/* Data final */}
 
               <div>
-                <label
-                  htmlFor="endAt"
+                <p
+                  id="endAt-label"
                   className={LABEL_CLASS}
                 >
                   Data e horário final *
-                </label>
+                </p>
 
-                <input
-                  id="endAt"
-                  type="datetime-local"
-                  min={startAt || undefined}
-                  {...register('endAt')}
-                  className={`${FIELD_CLASS} [color-scheme:dark]`}
+                <Controller
+                  name="endAt"
+                  control={control}
+                  render={({ field }) => (
+                    <DateTimeInput
+                      key={id || `new:${calendarParams}`}
+                      id="endAt"
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      min={startAt || undefined}
+                      disabled={saveMutation.isPending}
+                      required
+                    />
+                  )}
                 />
 
                 <FieldError

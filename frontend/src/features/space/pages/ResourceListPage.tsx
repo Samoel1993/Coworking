@@ -20,6 +20,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 
 import { spaceService } from '../spaceService';
+import { formatDateBr } from '../../../utils/dateTime';
 
 export default function ResourceListPage() {
   const [search, setSearch] = useState('');
@@ -349,9 +350,7 @@ export default function ResourceListPage() {
                     </td>
 
                     <td className="whitespace-nowrap px-5 py-4 text-slate-400">
-                      {new Date(
-                        resource.createdAt,
-                      ).toLocaleDateString('pt-BR')}
+                      {formatDateBr(resource.createdAt)}
                     </td>
 
                     <td className="px-5 py-4">

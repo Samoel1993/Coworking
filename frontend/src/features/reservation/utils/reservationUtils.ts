@@ -1,7 +1,14 @@
+
 import type {
   ReservationStatus,
   ReservationPricingType,
 } from '../types';
+
+import {
+  formatDateBr,
+  formatTimeBr,
+  formatDateTimeBr,
+} from '../../../utils/dateTime';
 
 export const RESERVATION_STATUS_LABELS: Record<
   ReservationStatus,
@@ -21,6 +28,8 @@ export const RESERVATION_PRICING_LABELS: Record<
   DAILY: 'Por diária',
 };
 
+// Formatação monetária
+
 export function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -28,25 +37,25 @@ export function formatCurrency(value: number): string {
   }).format(value);
 }
 
+// Formatação brasileira de data e horário
+
 export function formatDateTime(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-  }).format(new Date(value));
+  return formatDateTimeBr(value);
 }
+
+// Formatação brasileira de data
 
 export function formatDate(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-  }).format(new Date(value));
+  return formatDateBr(value);
 }
 
+// Formatação de horário em 24 horas
+
 export function formatTime(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value));
+  return formatTimeBr(value);
 }
+
+// Conversão para data e horário locais
 
 export function toDateTimeLocal(value: string): string {
   const date = new Date(value);
@@ -63,9 +72,13 @@ export function toDateTimeLocal(value: string): string {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
+// Conversão para ISO 8601
+
 export function toIsoDateTime(value: string): string {
   return new Date(value).toISOString();
 }
+
+// Cálculo da duração em horas
 
 export function calculateDurationInHours(
   startAt: string,
@@ -76,6 +89,8 @@ export function calculateDurationInHours(
 
   return (end - start) / 3_600_000;
 }
+
+// Formatação da duração
 
 export function formatDuration(
   startAt: string,
@@ -114,6 +129,8 @@ export function formatDuration(
 
   return parts.join(' ') || 'Menos de 1min';
 }
+
+// Cálculo do valor estimado
 
 export function calculateEstimatedAmount(
   startAt: string,

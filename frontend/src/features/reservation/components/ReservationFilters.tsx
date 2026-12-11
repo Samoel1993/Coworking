@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import DateInput from '../../../components/forms/DateInput';
+
 import {
   Search,
   ListFilter,
@@ -68,6 +71,8 @@ export default function ReservationFilters({
   spaceUnits,
   onChange,
 }: ReservationFiltersProps) {
+  const [dateResetKey, setDateResetKey] = useState(0);
+  const [dateEdited, setDateEdited] = useState(false);
 
   function updateFilter<
     K extends keyof ReservationFiltersValue
@@ -90,6 +95,8 @@ export default function ReservationFilters({
   }
 
   function clearFilters() {
+    setDateResetKey((key) => key + 1);
+    setDateEdited(false);
     onChange({
       ...DEFAULT_RESERVATION_FILTERS,
     });
@@ -108,6 +115,7 @@ export default function ReservationFilters({
   );
 
   const hasActiveFilters =
+    dateEdited ||
     filters.search !== '' ||
     filters.status !== 'ALL' ||
     filters.customerId !== '' ||
@@ -342,17 +350,15 @@ export default function ReservationFilters({
             Data inicial
           </label>
 
-          <input
+          <DateInput
+            key={`start-${dateResetKey}`}
             id="reservation-start"
-            type="date"
             value={filters.startAt}
             max={filters.endAt || undefined}
-            onChange={(event) =>
-              updateFilter(
-                'startAt',
-                event.target.value,
-              )
-            }
+            onChange={(value) => {
+              setDateEdited(true);
+              updateFilter('startAt', value);
+            }}
             className={FIELD_CLASS}
           />
         </div>
@@ -365,17 +371,15 @@ export default function ReservationFilters({
             Data final
           </label>
 
-          <input
+          <DateInput
+            key={`end-${dateResetKey}`}
             id="reservation-end"
-            type="date"
             value={filters.endAt}
             min={filters.startAt || undefined}
-            onChange={(event) =>
-              updateFilter(
-                'endAt',
-                event.target.value,
-              )
-            }
+            onChange={(value) => {
+              setDateEdited(true);
+              updateFilter('endAt', value);
+            }}
             className={FIELD_CLASS}
           />
         </div>
