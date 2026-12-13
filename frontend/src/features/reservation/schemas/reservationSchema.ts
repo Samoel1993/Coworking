@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 function isValidDateTime(value: string): boolean {
@@ -37,9 +38,7 @@ export const reservationSchema = z
     pricingType: z.enum(
       ['HOURLY', 'DAILY'],
       {
-        errorMap: () => ({
-          message: 'Selecione o tipo de cobrança.',
-        }),
+        error: 'Selecione o tipo de cobrança.',
       },
     ),
 
@@ -59,7 +58,7 @@ export const reservationSchema = z
       start < Date.now()
     ) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['startAt'],
         message:
           'A data inicial não pode estar no passado.',
@@ -72,7 +71,7 @@ export const reservationSchema = z
       end <= start
     ) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['endAt'],
         message:
           'A data final deve ser posterior à data inicial.',

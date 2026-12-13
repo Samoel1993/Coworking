@@ -17,7 +17,8 @@ const schema = z.object({
   dailyPrice: z.coerce.number().min(0, 'O preço não pode ser negativo'),
 });
 
-type FormData = z.infer<typeof schema>;
+type FormInput = z.input<typeof schema>;
+type FormData = z.output<typeof schema>;
 
 export default function SpaceUnitFormPage() {
   const { id, unitId } = useParams<{
@@ -35,7 +36,7 @@ export default function SpaceUnitFormPage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormData>({
+  } = useForm<FormInput, unknown, FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: '',
